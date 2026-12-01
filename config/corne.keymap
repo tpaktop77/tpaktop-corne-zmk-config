@@ -8,6 +8,7 @@
 #include <behaviors/os_profile.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/tpak/os_profile.h>
 
 #define GRAPHITE 0
@@ -803,13 +804,13 @@
 
                 system_layer {
 // -------------------------------------------------------------------------------------------------
-// | BT0 | BT1 | BT2 | BT3 | BT4 |     |   |         |       |       |     |     |     |
+// | BT0 | BT1 | BT2 | BT3 | BT4 | USB/BLE |   |         |       |       |     |     |     |
 // |     |     |     |     |     |     |   |         | WINDOWS | MACOS | LINUX |     |     |
 // | CLEAR(hold 1500 ms)    |     |     |   |         |       |       |     |     |     |
 //                           |     |     |   |         |       |       |
                         display-name = "SYS";
                         bindings = <
-   &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none   &none &none &none &none &none &none
+   &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &out OUT_TOG   &none &none &none &none &none &none
    &none &none &none &none &none &none                                          &none &os_set OS_WINDOWS &os_set OS_MACOS &os_set OS_LINUX &none &none
    &bt_clear_hold 0 0 &none &none &none &none &none                             &none &none &none &none &none &none
                   &trans &trans &trans   &trans &trans &trans
